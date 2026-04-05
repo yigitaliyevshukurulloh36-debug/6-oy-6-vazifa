@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ building.name }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+        }
+
+        .card-custom {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card-custom:hover {
+            transform: scale(1.01);
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .badge-custom {
+            background: #0d6efd;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <!-- BACK -->
+    <a href="{% url 'home' %}" class="btn btn-primary mb-4">
+        Asosiy sahifaga qaytish
+    </a>
+
+    <div class="card card-custom shadow-lg">
+
+        <div class="row g-0">
+
+            <!-- IMAGE -->
+            <div class="col-md-6">
+                {% if building.image %}
+                    <img src="{{ building.image.url }}" class="img-fluid w-100" style="height:100%; object-fit:cover;">
+                {% else %}
+                    <img src="https://via.placeholder.com/700x500" class="img-fluid w-100">
+                {% endif %}
+            </div>
+
+            <!-- INFO -->
+            <div class="col-md-6">
+                <div class="card-body p-4">
+
+                    <span class="badge-custom mb-2 d-inline-block">
+                        🏢 {{ building.company.name }}
+                    </span>
+
+                    <h2 class="mt-2 mb-3">{{ building.name }}</h2>
+
+                    <p class="text-muted">
+                        📍 {{ building.address }}
+                    </p>
+
+                    <div class="price mb-3">
+                        💰 {{ building.price }} $
+                    </div>
+
+                    <p>
+                        🏗 Qavatlar:
+                        <b>{{ building.floors }}</b>
+                    </p>
+
+                    <hr>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-primary">
+                            📞 Bog‘lanish
+                        </button>
+
+                        <button class="btn btn-outline-success">
+                            ⭐ Saqlash
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
